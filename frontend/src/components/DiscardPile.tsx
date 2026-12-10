@@ -23,7 +23,7 @@ export const DiscardPile: React.FC<DiscardPileProps> = ({
   onDrawCard,
 }) => {
   return (
-    <div className="flex items-center justify-center gap-4 sm:gap-12 my-auto py-1 sm:py-2">
+    <div className="flex items-center justify-center gap-4 sm:gap-12 my-auto sm:py-2">
       {/* Draw Pile (Nachziehstapel) */}
       <div className="flex flex-col items-center">
         <div className="relative group">
