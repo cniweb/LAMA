@@ -59,10 +59,11 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.5.0] – Crazy: mehr „Zieh 2“ – 2026-10-16
 
 ### Geändert
+
 - **Crazy Edition – häufigere „Zieh 2“-Karte:** Die Draw-Two-Karte (`D2`) kommt
   im Crazy-Deck jetzt **4× statt 2×** vor, damit die Aktion öfter auftritt. Das
   Deck wächst dadurch von 63 auf **65 Karten** (Party-Basis + 1× `GL` + 2× `SK`
-  + 4× `D2` + 2× `GF`). Skip (`SK`) und Gift (`GF`) bleiben unverändert bei je 2×.
+  \+ 4× `D2` + 2× `GF`). Skip (`SK`) und Gift (`GF`) bleiben unverändert bei je 2×.
   Die Spiellogik der Karte (Zugwechsel, Best-Effort-Ziehen, Verpuffen im
   Solo-Endspurt) ist unverändert – es ändert sich nur die Häufigkeit im Stapel.
   Abgesichert durch angepasste Unit-Tests (`shared/tests/crazy.test.ts`).
@@ -70,6 +71,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.4.4] – Mobile-Chip-Tausch klickbar – 2026-10-16
 
 ### Behoben
+
 - **Chip-Tausch-Button auf Mobile nicht klickbar:** Durch den Fix für die
   konstante Höhe der Steuerzeile (v2.4.3) lag der horizontale Scroll auf dem
   äußeren Container, während der rechte Status-Block (`shrink-0`) per
@@ -84,6 +86,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.4.3] – Steuerzeile mit konstanter Höhe – 2026-10-12
 
 ### Behoben
+
 - **Steuerzeile sprang in der Höhe:** Die Zeile mit Chips und Aktionen unter der
   Hand war je nach Zustand mal ein-, mal zweizeilig – besonders wenn die
   Chip-Tausch-Buttons erschienen, wuchs sie und wirkte unruhig. Sie hat jetzt eine
@@ -96,6 +99,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.4.2] – Abrechnungs-Darstellung – 2026-10-12
 
 ### Behoben
+
 - **Karten in der Rundenabrechnung liefen über:** In der Abrechnung
   (`RoundSummaryModal`) wurden die Restkarten per `!important`-Overrides in eine
   Minigröße gezwängt. Sonderkarten (Lama, pinkes/goldenes Lama, Aktionskarten)
@@ -108,6 +112,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.4.1] – Rundenende-Fix – 2026-10-12
 
 ### Behoben
+
 - **Rundenende sperrt Weiterspielen:** Legt ein Spieler seine letzte Handkarte ab,
   endet der Durchgang jetzt zuverlässig für **alle** – kein nachträgliches
   „Solo"-Weiterspielen mehr. Ursache war, dass `settleRound` nach dem Leerspielen
@@ -123,6 +128,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.4.0] – Crazy Edition & Security-/Dependency-Pflege – 2026-10-12
 
 ### Hinzugefügt
+
 - **🦙✨ Crazy Edition – dritte Spielvariante:** Wählbar bei der Raum-Erstellung
   neben Klassik und Party (gleiches Variantenmodell wie Party, fix bei Erstellung).
   - **Goldenes Lama (`GL`):** Joker beim Ablegen (passt auf jede Karte) und
@@ -143,6 +149,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
     und E2E-Smoke (`frontend/e2e/crazy-flow.spec.ts`); Klassik/Party unverändert.
 
 ### Behoben
+
 - **Security (High, CVE-2026-96889):** `sharp` kam transitiv über
   `wrangler → miniflare` in Version < 0.35.5 (librsvg-Schwachstelle). `wrangler`
   auf `^4.149.0` angehoben → zieht `miniflare@5.20261006.1-alpha` mit `sharp@0.35.5`.
@@ -151,6 +158,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
   behebt die letzte Biome-Warnung – `npm run lint` ist jetzt komplett warnungsfrei.
 
 ### Geändert
+
 - **Dependencies:** `@biomejs/biome` 2.5.14 → 2.5.15, `@vitejs/plugin-react`
   6.1.1 → 6.1.2 (Vite-8-Peer erfüllt), sowie vorangegangene Bumps (u. a. `vite`
   8.3.0 → 8.3.2, `vitest` 5.0.1 → 5.0.3, `@types/node`, `lucide-react`,
@@ -165,6 +173,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.3.1] – Varianten-Regeln & Doku-Konsistenz – 2026-09-22
 
 ### Geändert
+
 - **Regeln (?) variantenabhängig:** `RulesModal` zeigt jetzt immer die **vollständigen
   Regeln der gewählten Variante** – Badge `Klassik`/`Party`, Utensilien (Klassik:
   56× 8×1–6/8×Lama, 70 Chips; Party: 7×1–6/6×Plus/7×L/1×PL + pink 20er), Sonderfälle
@@ -179,6 +188,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.3.0] – Punkte-Reset & Push-Fix – 2026-09-22
 
 ### Behoben
+
 - **Punkte-Reset beim Verlassen / neuer Spieler:** Verlässt jemand den Raum,
   werden bei allen Verbleibenden Punkte/Chips auf 0 und Durchgänge auf 1
   zurückgesetzt (`resetGameForNewMatch` nach `removePlayerFromGame` im
@@ -197,6 +207,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.2.3] – Version im Raum & Responsive-Refine – 2026-09-22
 
 ### Hinzugefügt
+
 - **Raum-Header (i):** Zwischen Online-Icon und (?) ein neuer `(i)`-Button
   (`Info`, `data-testid="version-info-button"`, `p-1 sm:p-1.5 min-w-8 sm:min-w-11`)
   öffnet `VersionInfoModal` (lazy, wie `RulesModal`, `useModalDialog`, `Info` +
@@ -204,18 +215,21 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
   `https://github.com/cniweb/LAMA/blob/main/CHANGELOG.md` im neuen Fenster).
 
 ### Behoben
+
 - **Header-Responsive mit 5 Buttons:** Trotz neuem `(i)`-Button kein Overflow auf
   320px. Alle Icon-Buttons jetzt einheitlich `min-w-8/min-h-8 sm:min-w-11/min-h-11`
   (32px mobil spart ~40px), Header `px-3 sm:px-4` + `gap-1 sm:gap-3` + `flex-1 min-w-0`
-  + `flex-wrap` für Badges. Leitplanke: >5 Icons → `...`-Menü statt weiter schrumpfen.
+  \+ `flex-wrap` für Badges. Leitplanke: >5 Icons → `...`-Menü statt weiter schrumpfen.
 
 ### Geändert
+
 - **AGENTS.md:** Lessons Learned 6.16–6.18 dokumentiert (Responsive Header,
   PWA Install & Push mit VAPID ohne Offline-Cache, Version Single Source of Truth).
 
 ## [2.2.2] – Versionshinweis auf Startseite – 2026-09-22
 
 ### Hinzugefügt
+
 - **Startseite unten:** Nach den Regeln ein kleiner Hinweis `(i) vX.Y.Z` mit
   Versionsnummer live aus `frontend/package.json` (`resolveJsonModule` in
   `tsconfig.base.json`, `import pkg from '../package.json'`) plus Link
@@ -225,6 +239,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.2.1] – Responsive Header-Fix – 2026-09-22
 
 ### Behoben
+
 - **Navigation oben:** Header passte nach den neuen Buttons (Install, Glocke) nicht mehr
   auf schmale Viewports. Jetzt `px-3 sm:px-4`, `gap-1 sm:gap-3`, Buttons
   `p-1 sm:p-1.5 min-w-9 sm:min-w-11` (36px statt 44px auf Mobil), linke Seite
@@ -234,6 +249,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.2.0] – PWA Install & Push-Benachrichtigungen – 2026-09-22
 
 ### Hinzugefügt
+
 - **PWA Install-Button:** Zwischen Hilfe (?) und Verlassen im Header (Icon-Variante)
   sowie prominent auf der Startseite direkt über den Regeln (Full-Variante, `variant='full'`).
   Nutzt `beforeinstallprompt` (mit iOS-Fallback »Teilen → Zum Home-Bildschirm«),
@@ -259,6 +275,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.1.0] – Leave-Fix und Rundenstarter – 2026-09-18
 
 ### Behoben
+
 - **Raum verlassen:** Explizites Verlassen entfernt den Spieler-Slot hart in jeder
   Phase (`removePlayerFromGame`) – die übrigen Spieler können weiterspielen
   (Zugnachführung, Host-Transfer, Bonus-Auflösung, Lobby-Rückfall bei < 2 Spielern).
@@ -269,6 +286,7 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [2.0.0] – Party Edition – 2026-09-18
 
 ### Hinzugefügt
+
 - **Neue Spielvariante „Party Edition“** (wählbar beim Erstellen des Raumes,
   Klassik bleibt Default) nach AMIGO-Regeln (02008-DE):
   - Deck (56): 7× 1–6, 6× Pluskarten (`1+`–`6+`), 7× Lama, 1× pinkes Lama (Joker).
@@ -281,12 +299,14 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 ## [1.1.0] – Versions-Bump – 2026-09-18
 
 ### Geändert
+
 - Version in allen `package.json`-Dateien auf 1.1.0 angehoben (keine
   funktionalen Änderungen gegenüber 1.0.0).
 
 ## [1.0.0] – Erst-Release (Klassik) – 2026-09-17
 
 ### Hinzugefügt
+
 - LAMA Online (Klassik-Variante): Echtzeit-Multiplayer für 2–6 Spieler via
   Cloudflare Workers (Durable Objects, SQLite-Storage, WebSocket Hibernation).
 - Vollständige Klassik-Regeln: Solo-Endspurt, Einmaligkeitsprinzip, Chip-Bonus,

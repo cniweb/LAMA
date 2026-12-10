@@ -36,10 +36,12 @@ Task 1 liefert den fehlschlagenden Test (TDD). Die Tasks 2–6 machen ihn Schrit
 ### Task 1: Mobile E2E-Spec (failing test)
 
 **Files:**
+
 - Create: `frontend/e2e/mobile-portrait.spec.ts`
 - Test: `frontend/e2e/mobile-portrait.spec.ts`
 
 **Interfaces:**
+
 - Consumes: bestehende `data-testid`-Selektoren aus `App.tsx`/`PlayerHand.tsx` (unverändert).
 - Produces: Helper `expectNoVerticalScroll(page, label)` und Flow `startTwoPlayerGame(browser)` — kein anderer Task importiert sie (Spec ist eigenständig).
 
@@ -141,31 +143,39 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "test(e2e): mobi
 ### Task 2: Karten `xs` + kompakte Hand
 
 **Files:**
+
 - Modify: `frontend/src/components/Card.tsx`
 - Modify: `frontend/src/components/PlayerHand.tsx`
 - Test: `frontend/e2e/mobile-portrait.spec.ts` (Overflow wird kleiner, noch nicht 0)
 
 **Interfaces:**
+
 - Consumes: nichts aus anderen Tasks.
 - Produces: `Card`-Prop `size="xs"` (`w-12 h-[76px]`, 6 Karten + Gaps ≈ 328px → eine Reihe auf 360px).
 
 - [ ] **Step 1: `xs`-Größe in `Card.tsx` ergänzen**
 
 `oldString`:
+
 ```ts
   size?: 'sm' | 'md' | 'lg';
 ```
+
 `newString`:
+
 ```ts
   size?: 'xs' | 'sm' | 'md' | 'lg';
 ```
 
 `oldString`:
+
 ```ts
   const sizeClasses = {
     sm: 'w-10 h-16 text-sm rounded-md border-2',
 ```
+
 `newString`:
+
 ```ts
   const sizeClasses = {
     xs: 'w-12 h-[76px] text-lg rounded-lg border-2',
@@ -175,6 +185,7 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "test(e2e): mobi
 - [ ] **Step 2: `PlayerHand.tsx` nutzt `xs` mit `sm:`-Desktopmaß**
 
 `oldString`:
+
 ```tsx
                 <Card
                   value={card}
@@ -184,7 +195,9 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "test(e2e): mobi
                   onPlay={onPlayCard}
                 />
 ```
+
 `newString`:
+
 ```tsx
                 <Card
                   value={card}
@@ -227,10 +240,12 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(responsive
 ### Task 3: Kompakte Stapel in `DiscardPile.tsx`
 
 **Files:**
+
 - Modify: `frontend/src/components/DiscardPile.tsx`
 - Test: `frontend/e2e/mobile-portrait.spec.ts` (Overflow sinkt weiter)
 
 **Interfaces:**
+
 - Consumes: `Card`-`size="md"` (`w-16 h-24`, existiert bereits).
 - Produces: nichts (rein lokale Änderung).
 
@@ -245,11 +260,14 @@ size="md" className="sm:w-28 sm:h-44 sm:text-4xl sm:rounded-2xl"
 Die `sm:`-Werte entsprechen exakt den alten `lg`-Desktopmaßen (`w-28 h-44 text-4xl rounded-2xl`, `border-4` ist in `md` ab `sm:` bereits enthalten). Beispiel für die oberste Ablagekarte:
 
 `oldString`:
+
 ```tsx
           {topDiscardCard !== null ? (
             <Card value={topDiscardCard} size="lg" />
 ```
+
 `newString`:
+
 ```tsx
           {topDiscardCard !== null ? (
             <Card
@@ -262,16 +280,21 @@ Die `sm:`-Werte entsprechen exakt den alten `lg`-Desktopmaßen (`w-28 h-44 text-
 - [ ] **Step 2: Leere-Platzhalter und Gap verschlanken**
 
 `oldString` (2× identisch — beide Vorkommen ersetzen):
+
 ```tsx
 <div className="w-24 h-36 sm:w-28 sm:h-44 rounded-2xl border-2 border-dashed border-slate-700/60 flex flex-col items-center justify-center text-slate-500 font-bold text-xs p-2 text-center">
 ```
+
 Hinweis: Das zweite Vorkommen (Ablagestapel) lautet `... justify-center text-slate-500 font-bold text-xs">` ohne `flex-col`/`p-2`/`text-center`. Beide auf `w-16 h-24 sm:w-28 sm:h-44` umstellen, Rest unverändert lassen.
 
 `oldString`:
+
 ```tsx
 <div className="flex items-center justify-center gap-6 sm:gap-12 my-auto py-2">
 ```
+
 `newString`:
+
 ```tsx
 <div className="flex items-center justify-center gap-4 sm:gap-12 my-auto py-2">
 ```
@@ -305,33 +328,41 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(responsive
 ### Task 4: Kompakte Gegner-Zeile
 
 **Files:**
+
 - Modify: `frontend/src/components/Opponent.tsx`
 - Modify: `frontend/src/index.css`
 - Test: `frontend/e2e/mobile-portrait.spec.ts`
 
 **Interfaces:**
+
 - Consumes: nichts aus anderen Tasks.
 - Produces: CSS-Klasse `.opponent-fan` (Fächer-Cap auf Mobile).
 
 - [ ] **Step 1: `Opponent.tsx` straffen**
 
 `oldString`:
+
 ```tsx
       className={`relative flex flex-col items-center p-2.5 sm:p-3 rounded-2xl transition-all duration-200 border ${
 ```
+
 `newString`:
+
 ```tsx
       className={`relative flex flex-col items-center p-2 sm:p-3 rounded-2xl transition-all duration-200 border ${
 ```
 
 `oldString`:
+
 ```tsx
         {opponent.cardCount === 0 ? (
           <span className="text-xs text-slate-400 italic">Keine Handkarten</span>
         ) : (
           <div className="flex -space-x-4 sm:-space-x-5">
 ```
+
 `newString`:
+
 ```tsx
         {opponent.cardCount === 0 ? (
           <span className="text-xs text-slate-400 italic">Keine Handkarten</span>
@@ -382,20 +413,25 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(responsive
 ### Task 5: Zweizeiliger Steuerkopf + 44px-Aktionsbuttons
 
 **Files:**
+
 - Modify: `frontend/src/components/PlayerHand.tsx`
 - Test: `frontend/e2e/mobile-portrait.spec.ts`
 
 **Interfaces:**
+
 - Consumes: nichts aus anderen Tasks.
 - Produces: nichts (rein lokale Änderung).
 
 - [ ] **Step 1: Steuerkopf auf Mobile zweizeilig**
 
 `oldString`:
+
 ```tsx
       <div className="flex items-center justify-between w-full max-w-2xl px-4 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
 ```
+
 `newString`:
+
 ```tsx
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between w-full max-w-2xl px-3 sm:px-4 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
 ```
@@ -403,19 +439,25 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(responsive
 - [ ] **Step 2: Aktionsbuttons auf 44px Mindesthöhe**
 
 `oldString` (Aussteigen-Button):
+
 ```tsx
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-rose-100 font-bold text-xs shadow-md transition-all cursor-pointer hover:scale-105"
 ```
+
 `newString`:
+
 ```tsx
                 className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-rose-600/80 hover:bg-rose-600 text-rose-100 font-bold text-xs shadow-md transition-all cursor-pointer hover:scale-105"
 ```
 
 `oldString` (Ziehen-Button):
+
 ```tsx
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/80 hover:bg-blue-600 text-blue-100 font-bold text-xs shadow-md transition-all cursor-pointer hover:scale-105"
 ```
+
 `newString`:
+
 ```tsx
                 className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-blue-600/80 hover:bg-blue-600 text-blue-100 font-bold text-xs shadow-md transition-all cursor-pointer hover:scale-105"
 ```
@@ -449,31 +491,39 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(responsive
 ### Task 6: Viewport, Safe-Area, Touch-Targets (App + Modals)
 
 **Files:**
+
 - Modify: `frontend/src/App.tsx`
 - Modify: `frontend/src/components/RulesModal.tsx`
 - Modify: `frontend/src/components/RoundSummaryModal.tsx`
 - Test: `frontend/e2e/mobile-portrait.spec.ts` + bestehende `frontend/e2e/accessibility.spec.ts` (Modal-Fokus/Esc-Verhalten)
 
 **Interfaces:**
+
 - Consumes: nichts aus anderen Tasks.
 - Produces: nichts (rein lokale Änderungen).
 
 - [ ] **Step 1: `min-h-screen` → `min-h-dvh` (2 Stellen in `App.tsx`)**
 
 `oldString`:
+
 ```tsx
       <main className="min-h-screen w-full flex items-center justify-center p-4 felt-table">
 ```
+
 `newString`:
+
 ```tsx
       <main className="min-h-dvh w-full flex items-center justify-center p-4 felt-table">
 ```
 
 `oldString`:
+
 ```tsx
     <div className="min-h-screen w-full flex flex-col justify-between felt-table">
 ```
+
 `newString`:
+
 ```tsx
     <div className="min-h-dvh w-full flex flex-col justify-between felt-table">
 ```
@@ -483,10 +533,13 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(responsive
 Header (`App.tsx`):
 
 `oldString`:
+
 ```tsx
       <header className="w-full px-4 py-2.5 bg-slate-950/80 border-b border-slate-800/80 backdrop-blur-md flex items-center justify-between z-30">
 ```
+
 `newString`:
+
 ```tsx
       <header className="w-full px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 bg-slate-950/80 border-b border-slate-800/80 backdrop-blur-md flex items-center justify-between z-30">
 ```
@@ -494,10 +547,13 @@ Header (`App.tsx`):
 Hand-Zone (`PlayerHand.tsx`, Root-Div):
 
 `oldString`:
+
 ```tsx
     <div className="w-full flex flex-col items-center gap-3">
 ```
+
 `newString`:
+
 ```tsx
     <div className="w-full flex flex-col items-center gap-3 pb-[env(safe-area-inset-bottom)]">
 ```
@@ -507,11 +563,14 @@ Hand-Zone (`PlayerHand.tsx`, Root-Div):
 Regeln-Button (`App.tsx`):
 
 `oldString`:
+
 ```tsx
             className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-slate-100 transition cursor-pointer"
             title="Spielregeln ansehen"
 ```
+
 `newString`:
+
 ```tsx
             className="p-1.5 min-w-11 min-h-11 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-slate-100 transition cursor-pointer"
             title="Spielregeln ansehen"
@@ -520,10 +579,13 @@ Regeln-Button (`App.tsx`):
 Verlassen-Button (`App.tsx`):
 
 `oldString`:
+
 ```tsx
             className="p-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900 border border-rose-500/30 text-rose-300 transition cursor-pointer"
 ```
+
 `newString`:
+
 ```tsx
             className="p-1.5 min-w-11 min-h-11 flex items-center justify-center rounded-lg bg-rose-950/60 hover:bg-rose-900 border border-rose-500/30 text-rose-300 transition cursor-pointer"
 ```
@@ -531,10 +593,13 @@ Verlassen-Button (`App.tsx`):
 Regel-Modal-Close (`RulesModal.tsx`):
 
 `oldString`:
+
 ```tsx
           className="absolute top-5 right-5 p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-slate-100 hover:bg-slate-700 transition cursor-pointer"
 ```
+
 `newString`:
+
 ```tsx
           className="absolute top-5 right-5 p-1.5 min-w-11 min-h-11 flex items-center justify-center rounded-full bg-slate-800 text-slate-400 hover:text-slate-100 hover:bg-slate-700 transition cursor-pointer"
 ```
@@ -580,6 +645,7 @@ Aussteigen). Das Label dupliziert die Banner-Aussage (gleiche Bedingung
 ist reine Spacing-Reserve — alle Änderungen nur unterhalb `sm:`.
 
 **Files:**
+
 - Modify: `frontend/src/components/DiscardPile.tsx`
 - Modify: `frontend/src/components/PlayerHand.tsx`
 - Modify: `frontend/src/App.tsx`
@@ -588,18 +654,22 @@ ist reine Spacing-Reserve — alle Änderungen nur unterhalb `sm:`.
 - Test: `frontend/e2e/mobile-portrait.spec.ts` mit `--repeat-each=4`
 
 **Interfaces:**
+
 - Consumes: Klassen aus Tasks 2–6 (exakte oldStrings unten).
 - Produces: Solo-State passt auf 360×640.
 
 - [ ] **Step 1: Duplikat-Label auf Mobile ausblenden (`DiscardPile.tsx`)**
 
 `oldString`:
+
 ```tsx
             <span className="text-[11px] font-extrabold text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded mt-1">
               Im Solo-Endspurt gesperrt
             </span>
 ```
+
 `newString`:
+
 ```tsx
             <span className="hidden sm:inline text-[11px] font-extrabold text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded mt-1">
               Im Solo-Endspurt gesperrt
@@ -609,10 +679,13 @@ ist reine Spacing-Reserve — alle Änderungen nur unterhalb `sm:`.
 - [ ] **Step 2: Solo-Banner kompakt auf Mobile (`PlayerHand.tsx`)**
 
 `oldString`:
+
 ```tsx
         <div className="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-bounce">
 ```
+
 `newString`:
+
 ```tsx
         <div className="text-[11px] sm:text-xs font-extrabold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-bounce">
 ```
@@ -638,6 +711,7 @@ ist reine Spacing-Reserve — alle Änderungen nur unterhalb `sm:`.
 `PlayerHand.tsx` (Hand-Fächer):
 `oldString`: `className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-2 px-2 max-w-4xl min-h-[110px] sm:min-h-[140px]"`
 `newString`: `className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-1 sm:py-2 px-2 max-w-4xl min-h-[92px] sm:min-h-[140px]"` (Controller-Nachschlag: Inhalt nur ~84px, spart 18px für die Solo-Reserve)
+
 - [ ] **Step 4: Deterministischen Solo-Test anhängen (`mobile-portrait.spec.ts`)**
 
 Ans Dateiende anhängen (bestehende Helper wiederverwenden):
@@ -711,9 +785,11 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(responsive
 ### Task 7: Vollverifikation
 
 **Files:**
+
 - Keine Code-Änderung (nur Fixes falls rot).
 
 **Interfaces:**
+
 - Consumes: grüne Tasks 1–6.
 
 - [ ] **Step 1: Lint**

@@ -1,7 +1,9 @@
 # Spezifikation: LAMA Online Kartenspiel (Cloudflare Workers + React)
 
 ## 1. Übersicht & Ziel
+
 Entwicklung einer modernen, webbasierten Multiplayer-Version des Kartenspiels **LAMA (Leg alle Minuspunkte ab!)** von Reiner Knizia (AMIGO).
+
 * **Fokus:** Freunde-Lobby (2–6 Spieler) über private Raum-Codes oder Direktlinks.
 * **Infrastruktur:** Cloudflare Workers Free Tier mit **Durable Objects (SQLite-backed)** und **WebSocket Hibernation API**.
 * **Deployment:** Automatisches Git-basiertes Deployment über die Cloudflare GitHub Integration.
@@ -11,6 +13,7 @@ Entwicklung einer modernen, webbasierten Multiplayer-Version des Kartenspiels **
 ## 2. Offizielle Spielregeln (LAMA Engine)
 
 ### 2.1 Spielmaterial & Vorbereitung
+
 * **56 Spielkarten:**
   * Je 8x die Werte 1 bis 6
   * 8x Lamas (Kartenwert `'L'` bzw. 10 Minuspunkte)
@@ -25,7 +28,9 @@ Entwicklung einer modernen, webbasierten Multiplayer-Version des Kartenspiels **
   * Die oberste Karte wird offen daneben gelegt und bildet den Ablagestapel.
 
 ### 2.2 Zugoptionen (im Uhrzeigersinn)
+
 Wer am Zug ist, wählt genau eine der drei Aktionen:
+
 1. **Karte ablegen:**
    * Eine Karte mit demselben Wert oder einem um genau 1 höheren Wert.
    * Auf eine 6 darf eine 6 oder ein Lama gelegt werden.
@@ -38,10 +43,12 @@ Wer am Zug ist, wählt genau eine der drei Aktionen:
    * Seine verbleibenden Handkarten werden für den Rest des Durchgangs verdeckt abgelegt.
 
 ### 2.3 Sonderregel: Solo-Endspurt
+
 * Wenn alle anderen Mitspieler ausgestiegen sind, spielt der letzte verbliebene Spieler alleine weiter.
 * **Einschränkung:** Er darf **nicht mehr nachziehen**. Er kann nur noch passende Karten ablegen, solange er kann und möchte. Sobald er nicht mehr legen kann oder freiwillig aufhört, endet der Durchgang.
 
 ### 2.4 Rundenende & Abrechnung
+
 * Ein Durchgang endet sofort, wenn:
   * Ein Spieler seine letzte Handkarte abgelegt hat, ODER
   * Alle Spieler ausgestiegen sind.
@@ -59,6 +66,7 @@ Wer am Zug ist, wählt genau eine der drei Aktionen:
   * Wer den vorherigen Durchgang beendet hat (auch durch Aussteigen), beginnt den nächsten.
 
 ### 2.5 Spielende
+
 * Sobald nach einer Durchgangsabrechnung mindestens ein Spieler **40 oder mehr Minuspunkte** gesammelt hat, endet das Spiel.
 * Es gewinnt, wer die **wenigsten Minuspunkte** hat. Bei Gleichstand gibt es mehrere Sieger.
 
@@ -66,7 +74,7 @@ Wer am Zug ist, wählt genau eine der drei Aktionen:
 
 ## 3. Systemarchitektur & Monorepo
 
-```
+```text
 LAMA/
 ├── docs/superpowers/specs/      # Spezifikationen & Architektur
 ├── package.json                 # Monorepo Workspaces & Root-Befehle
@@ -109,6 +117,7 @@ LAMA/
 ## 4. Cloudflare Free-Tier & Durable Objects
 
 ### 4.1 SQLite-backed Durable Object
+
 * Jedes Spielzimmer ist ein Durable Object mit persistentem SQLite-Speicher (`this.ctx.storage.sql`).
 * Tabellen:
   * `room_meta` (room_code, host_id, created_at, phase)
@@ -116,11 +125,13 @@ LAMA/
   * `players` (session_id, name, chips_white, chips_black, status)
 
 ### 4.2 WebSocket Hibernation API
+
 * Verbindungen werden mit `this.ctx.acceptWebSocket(serverWs)` registriert.
 * Während Denkpausen der Spieler wechselt das Durable Object in den Ruhezustand (0 GB-s Compute).
 * Eingehende WebSocket-Nachrichten oder Ping-Frames wecken das DO automatisch auf.
 
 ### 4.3 Anti-Cheat & Datenmaskierung
+
 * Das Backend sendet jedem Client eine gefilterte `ClientRoomView`:
   * Handkarten anderer Spieler werden durch deren Anzahl (`cardCount`) ersetzt.
   * Verdeckt abgelegte Karten ausgestiegener Spieler sind für andere unsichtbar.
@@ -131,6 +142,7 @@ LAMA/
 ## 5. WebSocket Protokoll (JSON RPC)
 
 ### 5.1 Client $\rightarrow$ Server (`ClientMessage`)
+
 ```typescript
 export type ClientMessage =
   | { type: 'JOIN_ROOM'; roomCode: string; playerName: string; sessionId: string }
@@ -143,6 +155,7 @@ export type ClientMessage =
 ```
 
 ### 5.2 Server $\rightarrow$ Client (`ServerMessage`)
+
 ```typescript
 export type ServerMessage =
   | { type: 'STATE_UPDATE'; state: ClientRoomView }
@@ -153,6 +166,7 @@ export type ServerMessage =
 ---
 
 ## 6. Cloudflare Git-Integration (CI/CD)
+
 * Repository ist via Cloudflare GitHub App angebunden.
 * Build-Kommando: `npm run build`
 * Build-Artefakte:
