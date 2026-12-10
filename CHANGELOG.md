@@ -6,6 +6,11 @@ Bei jeder neuen Version einen Eintrag im Format unten ergänzen
 
 ## [Unreleased]
 
+## [2.6.2] – Vitest-Update – 2026-12-10
+
+### Geändert
+- **Abhängigkeiten aktualisiert:** `vitest` auf `5.1.2`.
+
 ## [2.6.1] – Mobile-Viewport-Fix & Dependency-Updates – 2026-11-02
 
 ### Behoben
