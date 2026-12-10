@@ -19,3 +19,18 @@ blob-report/
 # Local AI tooling caches (Serena LSP, omo)
 .serena/
 .omo/
+# Flutter mobile app build & cache outputs
+mobile/.dart_tool/
+mobile/.widget_preview/
+mobile/build/
+mobile/.flutter-plugins*
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
