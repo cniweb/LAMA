@@ -24,12 +24,14 @@ Versuche, deine Handkarten so schnell wie möglich loszuwerden. Denn jede Karte,
   * *(10 weiße Chips können jederzeit gegen einen schwarzen Chip getauscht werden)*
 
 > **🎉 Party Edition (wählbar beim Erstellen des Raumes):**
+>
 > * **56 Karten:** je 7x die Werte **1–6**, 6 **Pluskarten** (`1+` bis `6+`, je 1x), 7x **Lama**, 1x **pinkes Lama** (Joker – passt überall!).
 > * **Pluskarte** = Extra-Zug: Nach dem Ablegen bist du sofort nochmal an der Reihe.
 > * Auf das **pinke Lama** darf nur ein Lama oder eine 1 gelegt werden. In der Wertung zählen Lamas mit pinkem Lama **20** statt 10.
 > * Zusätzlich **pinke 20er-Chips** (Tausch: 2× schwarz → pink). Bonus bei leerer Hand: 1er, 10er oder 20er abgeben.
-
+>
 > **🦙✨ Crazy Edition (wählbar beim Erstellen des Raumes):**
+>
 > * **65 Karten:** die komplette Party-Basis (7x 1–6, 6 Pluskarten, 7x Lama, 1x pinkes Lama) **plus** 1x **goldenes Lama**, 2x **Skip**, 4x **Zieh 2** und 2x **Gift**.
 > * **Goldenes Lama (GL):** Joker – passt auf jede Karte. Als oberste Karte ist es ein **Reset**: Die nächste Karte darf beliebig sein. In der Wertung zählt es **30 Minuspunkte**; innerhalb der Lama-Gruppe zählt nur die höchste Stufe (GL 30 > pinkes Lama 20 > Lama 10, jeweils nur einmal).
 > * **Skip:** Der nächste aktive Spieler wird übersprungen.
@@ -58,28 +60,33 @@ Versuche, deine Handkarten so schnell wie möglich loszuwerden. Denn jede Karte,
 Wenn du an der Reihe bist, wählst du genau **eine von drei Aktionen**:
 
 ### 1. 🃏 Karte ablegen
+
 Du darfst eine Karte aus deiner Hand auf den Ablagestapel legen, wenn sie:
+
 * **Denselben Wert** hat wie die oberste Karte des Ablagestapels, ODER
 * **Um genau 1 höher** ist als die oberste Karte.
 
 > **Sonderregeln für 6er und Lamas:**
+>
 > * Auf eine **6** darfst du eine **6** oder ein **Lama** legen.
 > * Auf ein **Lama** darfst du ein weiteres **Lama** oder eine **1** legen.
 > *(Eine 1 darf nicht direkt auf eine 6 gelegt werden!)*
 
 ### 2. 📥 Karte nachziehen
+
 * Kannst oder möchtest du keine Karte ablegen, ziehst du eine verdeckte Karte vom Nachziehstapel auf deine Hand.
 * Dein Zug ist damit sofort beendet (du darfst in diesem Zug keine Karte mehr ablegen).
 * *Achtung:* Ist der Nachziehstapel leer, darf niemand mehr nachziehen! Du musst entweder ablegen oder aussteigen.
 
 ### 3. 🛑 Aussteigen (Passen)
+
 * Kannst oder möchtest du nicht ablegen und willst auch nicht nachziehen, kannst du **aussteigen**.
 * Deine Handkarten werden verdeckt abgelegt. Für dich ist dieser Durchgang beendet und du bist in weiteren Zügen dieses Durchgangs nicht mehr an der Reihe.
 * Deine Karten behältst du bis zur Rundenabrechnung gesichert – du kannst keine weiteren Minuspunkte mehr hinzubekommen!
 
 ---
 
-## ⚡ Sonderregel: Der Solo-Endspurt!
+## ⚡ Sonderregel: Der Solo-Endspurt
 
 Steigen nach und nach alle Mitspieler aus, sodass **nur noch ein einziger Spieler** im Durchgang aktiv ist, spielt dieser alleine weiter.  
 **Die Einschränkung:** Dieser letzte Spieler **darf keine Karten mehr nachziehen!** Er darf nur noch passende Handkarten ablegen, solange er kann und möchte. Kann er nicht mehr legen oder entscheidet sich freiwillig aufzuhören, endet der Durchgang sofort.
@@ -89,11 +96,14 @@ Steigen nach und nach alle Mitspieler aus, sodass **nur noch ein einziger Spiele
 ## 🏁 Rundenende & Punkteabrechnung
 
 Ein Durchgang endet augenblicklich, wenn:
+
 1. Ein Spieler seine **allerletzte Handkarte abgelegt** hat, ODER
 2. **Alle Spieler ausgestiegen** sind.
 
-### 🔢 Wie Minuspunkte gezählt werden (Das Einmaligkeitsprinzip):
+### 🔢 Wie Minuspunkte gezählt werden (Das Einmaligkeitsprinzip)
+
 Jeder Spieler zählt die Werte seiner verbliebenen Karten zusammen:
+
 * Jede Zahlenkarte zählt ihren aufgedruckten Wert (1 bis 6).
 * Jedes Lama zählt stolze **10 Minuspunkte**.
 * **WICHTIG:** **Jeder Kartenwert zählt nur ein einziges Mal!**
@@ -103,8 +113,10 @@ Jeder Spieler zählt die Werte seiner verbliebenen Karten zusammen:
 
 Die Minuspunkte werden in Chips (schwarze 10er und weiße 1er) an die Spieler ausgegeben.
 
-### 🌟 Der LAMA-Bonus: Chips wieder loswerden!
+### 🌟 Der LAMA-Bonus: Chips wieder loswerden
+
 Gelingt es dir, alle deine Handkarten abzulegen und damit die Runde siegreich zu beenden, wirst du belohnt:
+
 * Du darfst **einen deiner bisherigen Chips zurück in die Bank geben**!
 * Dabei darfst du frei wählen: Entweder einen weißen 1er-Chip oder einen **wertvollen schwarzen 10er-Chip**!
 
@@ -134,6 +146,7 @@ Gelingt es dir, alle deine Handkarten abzulegen und damit die Runde siegreich zu
 ## 🛠 Entwicklung & Mitwirkung
 
 Du möchtest am Projekt mitwirken oder verstehen, wie es technisch funktioniert?
-- [Technischer Stack & Architektur](docs/tech-stack.md) – Details zum Cloudflare-Setup und der Systemarchitektur.
-- [Contribution Guide](CONTRIBUTION.md) – Onboarding-Leitfaden für neue Entwickler.
-- [CHANGELOG](CHANGELOG.md) – Übersicht aller Versionsänderungen.
+
+* [Technischer Stack & Architektur](docs/tech-stack.md) – Details zum Cloudflare-Setup und der Systemarchitektur.
+* [Contribution Guide](CONTRIBUTION.md) – Onboarding-Leitfaden für neue Entwickler.
+* [CHANGELOG](CHANGELOG.md) – Übersicht aller Versionsänderungen.

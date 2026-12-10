@@ -22,9 +22,11 @@
 ### Task 1: Shared Types erweitern
 
 **Files:**
+
 - Modify: `shared/src/types.ts`
 
 **Interfaces:**
+
 - Consumes: bestehende `GameState`, `ClientMessage`.
 - Produces: `soloDiscardedValues: CardValue[] | null`, `firstRoundExiterId: string | null`, `EXCHANGE_CHIPS | NEW_GAME | LEAVE_ROOM` für Worker + Frontend.
 
@@ -60,10 +62,12 @@ Expected: PASS
 ### Task 2: Engine — Chip-Tausch + Reset + Solo + Erster-Exiter
 
 **Files:**
+
 - Modify: `shared/src/game-engine.ts`
 - Test: `shared/tests/scoring.test.ts`, `shared/tests/game-engine.test.ts`
 
 **Interfaces:**
+
 - Consumes: `GameState`, `CardValue`.
 - Produces: `exchangeWhiteForBlack(state, playerId)`, `resetGameForNewMatch(state)`, Solo-Guard in `playCard`, `firstRoundExiterId`-Tracking.
 
@@ -141,9 +145,11 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools git commit -m "feat(shared): c
 ### Task 3: Worker — NEW_GAME / EXCHANGE / LEAVE_ROOM
 
 **Files:**
+
 - Modify: `worker/src/game-room.ts`
 
 **Interfaces:**
+
 - Consumes: Engine-Funktionen aus Task 2.
 - Produces: Broadcast-State nach jedem Handler.
 
@@ -175,9 +181,11 @@ Expected: PASS (setzt shared + frontend build voraus)
 ### Task 4: Frontend — Socket-Actions + Buttons + beforeunload
 
 **Files:**
+
 - Modify: `frontend/src/hooks/useGameSocket.ts`, `frontend/src/App.tsx`, `frontend/src/components/RoundSummaryModal.tsx`, `frontend/src/components/PlayerHand.tsx`
 
 **Interfaces:**
+
 - Consumes: `EXCHANGE_CHIPS/NEW_GAME/LEAVE_ROOM`.
 - Produces: `actions.exchangeChips/newGame/leaveRoom`, `onNewGame/onLeaveRoom`-Props, `beforeunload`-Guard.
 
